@@ -1,0 +1,74 @@
+<?php
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\node\Entity\NodeType;
+use Drupal\taxonomy\Entity\Vocabulary;
+
+function event_manager_install() {
+  if (!Vocabulary::load('event_category')) {
+    Vocabulary::create([
+      'vid'  => 'event_category',
+      'name' => 'Event Category',
+    ])->save();
+  }
+
+  if (!NodeType::load('event')) {
+    NodeType::create([
+      'type'        => 'event',
+      'name'        => 'Event',
+      'description' => 'An event managed by Event Manager.',
+    ])->save();
+    node_add_body_field(NodeType::load('event'));
+  }
+
+  $fields = [
+    'field_event_date' => [
+      'type'  => 'datetime',
+      'label' => 'Event Date',
+    ],
+    'field_event_location' => [
+      'type'  => 'string',
+      'label' => 'Location',
+    ],
+    'field_event_registration_url' => [
+      'type'  => 'link',
+      'label' => 'Registration URL',
+    ],
+  ];
+
+  foreach ($fields as $field_name => $info) {
+    if (!FieldStorageConfig::loadByName('node', $field_name)) {
+      FieldStorageConfig::create([
+        'field_name'  => $field_name,
+        'entity_type' => 'node',
+        'type'        => $info['type'],
+      ])->save();
+    }
+    if (!FieldConfig::loadByName('node', 'event', $field_name)) {
+      FieldConfig::create([
+        'field_name'  => $field_name,
+        'entity_type' => 'node',
+        'bundle'      => 'event',
+        'label'       => $info['label'],
+      ])->save();
+    }
+  }
+}
+
+function event_manager_uninstall() {
+  $nids = \Drupal::entityQuery('node')
+    ->condition('type', 'event')
+    ->accessCheck(FALSE)
+    ->execute();
+  if ($nids) {
+    $storage = \Drupal::entityTypeManager()->getStorage('node');
+    $storage->delete($storage->loadMultiple($nids));
+  }
+  foreach (['field_event_date', 'field_event_location', 'field_event_registration_url'] as $f) {
+    $field = FieldStorageConfig::loadByName('node', $f);
+    if ($field) $field->delete();
+  }
+  if ($t = NodeType::load('event')) $t->delete();
+  if ($v = Vocabulary::load('event_category')) $v->delete();
+}

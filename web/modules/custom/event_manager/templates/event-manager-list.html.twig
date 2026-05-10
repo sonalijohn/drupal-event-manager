@@ -1,0 +1,24 @@
+{% if events %}
+  <div class="event-manager-list">
+    {% for event in events %}
+      <div class="event-card">
+        <a class="event-card__title" href="{{ event.url }}">{{ event.title }}</a>
+        <div class="event-card__meta">
+          {% if event.date %}
+            <span><span class="icon">📅</span> {{ event.date|date('D, d M Y, h:i A') }}</span>
+          {% endif %}
+          {% if event.location %}
+            <span><span class="icon">📍</span> {{ event.location }}</span>
+          {% endif %}
+        </div>
+        {% if event.registration_url %}
+          <div class="event-card__register">
+            <a href="{{ event.registration_url }}" target="_blank">Register →</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="event-manager-empty">No events yet. Check back soon!</p>
+{% endif %}

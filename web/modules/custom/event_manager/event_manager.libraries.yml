@@ -1,0 +1,4 @@
+event_styles:
+  css:
+    theme:
+      css/event_manager.css: {}

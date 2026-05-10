@@ -1,0 +1,6 @@
+name: Event Manager
+type: module
+description: Custom module to manage events
+core_version_requirement: ^10 || ^11
+package: Custom
+version: 1.0

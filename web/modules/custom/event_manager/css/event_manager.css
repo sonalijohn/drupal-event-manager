@@ -1,0 +1,80 @@
+.event-manager-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+
+.event-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.event-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.event-card__title:hover {
+  color: #0073b6;
+}
+
+.event-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.event-card__meta span {
+  font-size: 0.85rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.event-card__meta .icon {
+  font-size: 1rem;
+}
+
+.event-card__register {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.event-card__register a {
+  display: inline-block;
+  background: #0073b6;
+  color: #fff;
+  padding: 0.45rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.event-card__register a:hover {
+  background: #005a8e;
+}
+
+.event-manager-empty {
+  color: #888;
+  font-style: italic;
+  padding: 2rem 0;
+}

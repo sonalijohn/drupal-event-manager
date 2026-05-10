@@ -1,0 +1,12 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function event_manager_theme() {
+  return [
+    'event_manager_list' => [
+      'variables' => ['events' => []],
+    ],
+  ];
+}

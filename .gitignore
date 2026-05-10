@@ -1,0 +1,10 @@
+vendor/
+web/core/
+web/libraries/
+web/modules/contrib/
+web/themes/contrib/
+web/sites/default/files/
+web/sites/default/settings.php
+web/sites/default/settings.local.php
+.ddev/
+*.log

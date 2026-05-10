@@ -1,0 +1,39 @@
+event_manager.events:
+  path: '/events'
+  defaults:
+    _controller: '\Drupal\event_manager\Controller\EventController::eventsPage'
+    _title: 'Events'
+  requirements:
+    _permission: 'access content'
+
+event_manager.api_list:
+  path: '/api/events'
+  defaults:
+    _controller: '\Drupal\event_manager\Controller\EventApiController::getEvents'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+event_manager.api_get:
+  path: '/api/events/{id}'
+  defaults:
+    _controller: '\Drupal\event_manager\Controller\EventApiController::getEvent'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+event_manager.api_create:
+  path: '/api/events'
+  defaults:
+    _controller: '\Drupal\event_manager\Controller\EventApiController::createEvent'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+
+event_manager.api_delete:
+  path: '/api/events/{id}'
+  defaults:
+    _controller: '\Drupal\event_manager\Controller\EventApiController::deleteEvent'
+  methods: [DELETE]
+  requirements:
+    _permission: 'access content'
