@@ -11,7 +11,7 @@ A custom Drupal 10/11 module for managing events with a REST API and card-based 
 - Works with Drupal 10 and 11
 
 ## Installation
-
+ 
 ```bash
 # Copy module into your Drupal site
 cp -r web/modules/custom/event_manager /your-drupal/web/modules/custom/
